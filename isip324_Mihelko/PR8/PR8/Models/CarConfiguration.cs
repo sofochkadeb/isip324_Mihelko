@@ -158,10 +158,13 @@ namespace PR8.Models
         }
 
         //реализация интерфейса INotifyPropertyChanged (для уведомления интрефейса об изменении св-ва цены)
-        public event PropertyChangedEventHandler PropertyChanged;
+        //создание события с названием PropertyChanged
+        public event PropertyChangedEventHandler PropertyChanged; 
 
+        //когда цена меняется, вызываем этот метод и он передает название изм свойства
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
+            //передай экрану что такое то свойство поменялось
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
