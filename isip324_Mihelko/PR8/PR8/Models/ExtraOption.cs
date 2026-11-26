@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PR8.Models
+{
+    public class ExtraOption
+    {
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+    }
+}

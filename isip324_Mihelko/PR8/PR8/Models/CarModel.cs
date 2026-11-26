@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PR8.Models
+{
+    public class CarModel
+    {
+        public string Name { get; set; }
+        public decimal BasePrice { get; set; }
+    }
+}

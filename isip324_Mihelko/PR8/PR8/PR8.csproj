@@ -69,6 +69,12 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\CarCatalog.cs" />
+    <Compile Include="Models\CarConfiguration.cs" />
+    <Compile Include="Models\CarModel.cs" />
+    <Compile Include="Models\ColorOption.cs" />
+    <Compile Include="Models\EngineOption.cs" />
+    <Compile Include="Models\ExtraOption.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -93,6 +99,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Styles\" />
+    <Folder Include="ViewModels\" />
+    <Folder Include="Views\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
