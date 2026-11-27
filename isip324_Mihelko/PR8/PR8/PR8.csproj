@@ -57,7 +57,27 @@
     </ApplicationDefinition>
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
+    <Compile Include="ViewModels\Step1ViewModel.cs" />
+    <Compile Include="ViewModels\Step2ViewModel.cs" />
+    <Compile Include="ViewModels\Step3ViewModel.cs" />
+    <Compile Include="ViewModels\Step4ViewModel.cs" />
+    <Compile Include="ViewModels\Step5ViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
+    <Compile Include="Views\Step1View.xaml.cs">
+      <DependentUpon>Step1View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Step2View.xaml.cs">
+      <DependentUpon>Step2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Step3View.xaml.cs">
+      <DependentUpon>Step3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Step4View.xaml.cs">
+      <DependentUpon>Step4View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Step5View.xaml.cs">
+      <DependentUpon>Step5View.xaml</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -70,6 +90,26 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\Step1View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Step2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Step3View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Step4View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Step5View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\CarCatalog.cs" />
@@ -105,7 +145,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Styles\" />
-    <Folder Include="Views\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

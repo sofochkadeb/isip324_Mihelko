@@ -23,6 +23,7 @@ namespace PR8
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new PR8.ViewModels.MainViewModel();
         }
     }
 }

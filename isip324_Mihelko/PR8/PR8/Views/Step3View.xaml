@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="PR8.Views.Step3View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="Шаг 3. Итоговая стоимость" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <Grid Width="400" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- 0 -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 1 -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 2 -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 3 -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 4 для линии -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 5 для Итого -->
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Базовая цена модели:" Margin="0,5"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Configuration.BasePrice, StringFormat={}{0:N0} ₽}" Margin="0,5"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Доплата за двигатель:" Margin="0,5"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Configuration.EnginePrice, StringFormat={}{0:N0} ₽}" Margin="0,5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Доплата за цвет:" Margin="0,5"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Configuration.ColorPrice, StringFormat={}{0:N0} ₽}" Margin="0,5"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Дополнительные опции:" Margin="0,5"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Configuration.OptionsPrice, StringFormat={}{0:N0} ₽}" Margin="0,5"/>
+
+                <!-- Линия теперь на своей отдельной строке (Row 4) -->
+                <Border Grid.Row="4" Grid.ColumnSpan="2" Height="1" Background="Gray" Margin="0,10"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="ИТОГО:" FontWeight="Bold" FontSize="18" Margin="0,5"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding Configuration.TotalPrice, StringFormat={}{0:N0} ₽}" FontWeight="Bold" FontSize="18" Margin="0,5"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

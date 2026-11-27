@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,6 +12,12 @@ namespace PR8.Models
 {
     public class CarConfiguration : INotifyPropertyChanged
     {
+        public System.Collections.Generic.List<CarModel> Models { get; set; } = CarCatalog.Models;
+        public System.Collections.Generic.List<EngineOption> Engines { get; set; } = CarCatalog.Engines;
+
+        public System.Collections.Generic.List<ColorOption> Colors { get; set; } = CarCatalog.Colors;
+        public System.Collections.Generic.List<ExtraOption> Options { get; set; } = CarCatalog.ExtraOptions;
+
         //выбранная модель машины
         private CarModel _selectedModel;
         public CarModel SelectedModel
@@ -35,10 +42,19 @@ namespace PR8.Models
             set { _selectedColor = value; OnPropertyChanged(); UpdatePrices(); }
         }
 
+        private System.Collections.ObjectModel.ObservableCollection<ExtraOption> _selectedOptions 
+            = new System.Collections.ObjectModel.ObservableCollection<ExtraOption>();
         //коллекция выбранных опций
-        public ObservableCollection<ExtraOption> SelectedOptions { get; set; } 
-            = new ObservableCollection<ExtraOption>();
-
+        public System.Collections.ObjectModel.ObservableCollection<ExtraOption> SelectedOptions
+        {
+            get { return _selectedOptions; }
+            set
+            {
+                _selectedOptions = value;
+                OnPropertyChanged();
+                UpdatePrices();
+            }
+        }
 
         //параметры кредита
         private double _downPaymentPercent = 20; // по умолчанию 20%
@@ -101,9 +117,12 @@ namespace PR8.Models
             get
             {
                 decimal sum = 0;
-                foreach (var option in SelectedOptions)
+                foreach (var option in Options)
                 {
-                    sum = sum + option.Price;
+                    if (option.IsSelected)
+                    {
+                        sum = sum + option.Price;
+                    }
                 }
                 return sum;
             }
@@ -155,6 +174,7 @@ namespace PR8.Models
             OnPropertyChanged(nameof(DownPaymentAmount));
             OnPropertyChanged(nameof(CreditAmount));
             OnPropertyChanged(nameof(MonthlyPayment));
+            
         }
 
         //реализация интерфейса INotifyPropertyChanged (для уведомления интрефейса об изменении св-ва цены)
