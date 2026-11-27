@@ -28,20 +28,35 @@
         <DataTemplate DataType="{x:Type vm:Step5ViewModel}">
             <views:Step5View />
         </DataTemplate>
-        <!-- Стиль для красивого зеленого прогресс-бара -->
-        <Style x:Key="GreenProgressBar" TargetType="ProgressBar">
+
+        <!-- Общий стиль для всех кнопок -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#0078D7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,5"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
-                        <Border Background="LightGray" BorderBrush="Gray" BorderThickness="1" CornerRadius="5">
-                            <Grid x:Name="PART_Track">
-                                <Rectangle x:Name="PART_Indicator" HorizontalAlignment="Left" Fill="LimeGreen" RadiusX="5" RadiusY="5"/>
-                            </Grid>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#005A9E"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#CCCCCC"/>
+                    <Setter Property="Foreground" Value="#666666"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
+
     </Window.Resources>
     
     <Grid>
@@ -54,7 +69,7 @@
         <!-- Шапка с прогресс-баром -->
         <StackPanel Grid.Row="0" Margin="20,20,20,10">
             <TextBlock Text="Конфигуратор автомобиля" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
-            <ProgressBar Height="15" Margin="0,15,0,0" Minimum="0" Maximum="100" Value="{Binding ProgressValue, Mode=OneWay}" Style="{StaticResource GreenProgressBar}"/>
+            <ProgressBar Height="15" Margin="0,15,0,0" Minimum="0" Maximum="100" Value="{Binding ProgressValue, Mode=OneWay}"/>
             <TextBlock Text="{Binding CurrentStep, StringFormat='Шаг {0} из 5'}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
         </StackPanel>
 
