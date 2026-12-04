@@ -14,8 +14,8 @@
                     <StackPanel Orientation="Horizontal" Margin="5">
                         <TextBlock Text="{Binding Product.Name}" Width="300" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Quantity, StringFormat='Кол-во: {0}'}" Width="100"/>
-                        <TextBlock Text="{Binding Product.Price, StringFormat='{}{0:C}'}" Width="100" Foreground="Green"/>
-                        <TextBlock Text="{Binding Total, StringFormat='Итого: {0:C}'}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Product.Price, StringFormat='{}{0} руб.'}" Width="100" Foreground="Green"/>
+                        <TextBlock Text="{Binding Total, StringFormat='Итого: {0} руб.'}" FontWeight="Bold"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>

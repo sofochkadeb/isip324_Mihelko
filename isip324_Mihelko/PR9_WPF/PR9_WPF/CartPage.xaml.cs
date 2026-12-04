@@ -26,7 +26,7 @@ namespace PR9_WPF
             }).ToList();
 
             CartList.ItemsSource = displayItems;
-            TxtTotal.Text = $"Общая сумма: {Cart.TotalPrice:C}";
+            TxtTotal.Text = $"Общая сумма: {Cart.TotalPrice} руб.";
         }
 
         private void BtnCheckout_Click(object sender, RoutedEventArgs e)

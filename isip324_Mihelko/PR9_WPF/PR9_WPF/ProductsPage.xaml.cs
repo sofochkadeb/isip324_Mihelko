@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace PR9_WPF
@@ -48,16 +49,34 @@ namespace PR9_WPF
             var stack = new StackPanel { Margin = new Thickness(10) };
 
             var image = new Image { Height = 120, Stretch = System.Windows.Media.Stretch.Uniform };
+            string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, product.ImagePath);
+            System.Diagnostics.Debug.WriteLine($"Ищем картинку: {fullPath} | Существует: {File.Exists(fullPath)}");
             try
             {
-                string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, product.ImagePath);
                 if (File.Exists(fullPath))
                     image.Source = new BitmapImage(new Uri(fullPath));
+                else
+                {
+                    // Показываем текст вместо картинки, если файл не найден
+                    var errorText = new TextBlock
+                    {
+                        Text = "❌ Нет картинки",
+                        Foreground = Brushes.Red,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        Height = 120
+                    };
+                    stack.Children.Add(errorText);
+                }
+
             }
-            catch { }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Ошибка: {ex.Message}");
+            }
 
             var name = new TextBlock { Text = product.Name, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 0, 5) };
-            var price = new TextBlock { Text = $"{product.Price:C}", Foreground = System.Windows.Media.Brushes.Green, FontSize = 16, Margin = new Thickness(0, 0, 0, 10) };
+            var price = new TextBlock { Text = $"{product.Price} руб.", Foreground = System.Windows.Media.Brushes.Green, FontSize = 16, Margin = new Thickness(0, 0, 0, 10) };
 
             var btn = new Button { Content = "Добавить в корзину", Background = System.Windows.Media.Brushes.LightBlue, Padding = new Thickness(5) };
             btn.Click += (s, e) => AddToCart(product);

@@ -22,7 +22,7 @@ namespace PR9_WPF
             }).ToList();
 
             OrderItemsList.ItemsSource = displayItems;
-            TxtTotalPrice.Text = $"Итого к оплате: {Cart.TotalPrice:C}";
+            TxtTotalPrice.Text = $"Итого к оплате: {Cart.TotalPrice} руб.";
         }
 
         private void BtnPlaceOrder_Click(object sender, RoutedEventArgs e)
