@@ -1,0 +1,29 @@
+﻿<Page x:Class="PR9_WPF.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Loaded="Page_Loaded">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ListBox x:Name="CartList" Grid.Row="0" Margin="0,0,0,20">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <TextBlock Text="{Binding Product.Name}" Width="300" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Quantity, StringFormat='Кол-во: {0}'}" Width="100"/>
+                        <TextBlock Text="{Binding Product.Price, StringFormat='{}{0:C}'}" Width="100" Foreground="Green"/>
+                        <TextBlock Text="{Binding Total, StringFormat='Итого: {0:C}'}" FontWeight="Bold"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="1" HorizontalAlignment="Right">
+            <TextBlock x:Name="TxtTotal" FontSize="20" FontWeight="Bold" HorizontalAlignment="Right" Margin="0,0,0,10"/>
+            <Button Content="Оформить заказ" Click="BtnCheckout_Click" Padding="20,10" Background="Green" Foreground="White" FontSize="16"/>
+        </StackPanel>
+    </Grid>
+</Page>

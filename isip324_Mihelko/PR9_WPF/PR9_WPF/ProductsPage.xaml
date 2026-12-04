@@ -1,0 +1,8 @@
+﻿<Page x:Class="PR9_WPF.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Loaded="Page_Loaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <WrapPanel x:Name="ProductsPanel" Orientation="Horizontal" Margin="10"/>
+    </ScrollViewer>
+</Page>
