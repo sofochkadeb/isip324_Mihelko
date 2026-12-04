@@ -60,7 +60,7 @@ namespace PR9_WPF
                     // Показываем текст вместо картинки, если файл не найден
                     var errorText = new TextBlock
                     {
-                        Text = "❌ Нет картинки",
+                        Text = "Нет картинки",
                         Foreground = Brushes.Red,
                         HorizontalAlignment = HorizontalAlignment.Center,
                         VerticalAlignment = VerticalAlignment.Center,
