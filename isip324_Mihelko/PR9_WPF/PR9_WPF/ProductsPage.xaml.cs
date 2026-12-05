@@ -28,7 +28,7 @@ namespace PR9_WPF
             // sender - это элемент Image, который только что отобразился
             var image = sender as Image;
 
-            // В Tag мы сохранили путь из БД (через Tag="{Binding ImagePath}")
+            // в Tag сохранили путь из БД через Tag="{Binding ImagePath}"
             string relativePath = image?.Tag as string;
 
             if (string.IsNullOrEmpty(relativePath))
@@ -48,6 +48,8 @@ namespace PR9_WPF
                 image.Source = null;
             }
         }
+
+        //добавление товара в корзину
         private void AddToCart_Click(object sender, RoutedEventArgs e)
         {
             var product = (sender as Button).Tag as Products;

@@ -5,14 +5,12 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <ItemsControl x:Name="ProductsList">
-            <!-- WrapPanel раскладывает карточки в сетку -->
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
-
-            <!-- Шаблон карточки товара -->
+            
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <Border Width="200" 
@@ -25,25 +23,25 @@
 
                         <StackPanel Margin="10">
 
-                            <!-- Картинка: при загрузке вызываем метод Image_Loaded -->
+                           
                             <Image Height="120" 
                                    Stretch="Uniform"
                                    Tag="{Binding ImagePath}"
                                    Loaded="Image_Loaded"/>
 
-                            <!-- Название -->
+                           
                             <TextBlock Text="{Binding Name}" 
                                        FontWeight="Bold" 
                                        TextWrapping="Wrap" 
                                        Margin="0,5,0,5"/>
 
-                            <!-- Цена -->
+                            
                             <TextBlock Text="{Binding Price, StringFormat='{}{0} руб.'}" 
                                        Foreground="Green" 
                                        FontSize="16" 
                                        Margin="0,0,0,10"/>
 
-                            <!-- Кнопка -->
+                           
                             <Button Content="Добавить в корзину" 
                                     Background="LightBlue" 
                                     Padding="5"
