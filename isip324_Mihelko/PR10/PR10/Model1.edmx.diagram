@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9e68f29b960b4534b77b22804a64805f" Name="Diagram1">
+        <EntityTypeShape EntityType="PR10CmModel.Genres" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR10CmModel.Halls" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR10CmModel.Movies" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR10CmModel.Sessions" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR10CmModel.Tickets" Width="1.5" PointX="7.5" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR10CmModel.Users" Width="1.5" PointX="5.25" PointY="5.25" IsExpanded="true" />
+        <AssociationConnector Association="PR10CmModel.FK_Sessions_Halls" ManuallyRouted="false" />
+        <AssociationConnector Association="PR10CmModel.FK_Sessions_Movies" ManuallyRouted="false" />
+        <AssociationConnector Association="PR10CmModel.FK_Tickets_Sessions" ManuallyRouted="false" />
+        <AssociationConnector Association="PR10CmModel.FK_Tickets_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="PR10CmModel.MovieGenres" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
