@@ -22,12 +22,25 @@ namespace PR10
     
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            throw new UnintentionalCodeFirstException();
+            // Настройка связи многие-ко-многим между Movies и Genres через MovieGenres
+            modelBuilder.Entity<MovieGenres>()
+                .HasKey(mg => new { mg.MovieId, mg.GenreId });
+
+            modelBuilder.Entity<MovieGenres>()
+                .HasRequired(mg => mg.Movies)
+                .WithMany()
+                .HasForeignKey(mg => mg.MovieId);
+
+            modelBuilder.Entity<MovieGenres>()
+                .HasRequired(mg => mg.Genres)
+                .WithMany()
+                .HasForeignKey(mg => mg.GenreId);
         }
     
         public virtual DbSet<Genres> Genres { get; set; }
         public virtual DbSet<Halls> Halls { get; set; }
         public virtual DbSet<Movies> Movies { get; set; }
+        public virtual DbSet<MovieGenres> MovieGenres { get; set; }
         public virtual DbSet<Sessions> Sessions { get; set; }
         public virtual DbSet<Tickets> Tickets { get; set; }
         public virtual DbSet<Users> Users { get; set; }

@@ -26,7 +26,7 @@ namespace PR10.Pages
             TxtDescription.Text = _movie.Description ?? "Описание отсутствует";
 
             // Жанры
-            var genres = Core.Context.Genres
+            var genres = Core.Context.MovieGenres
                 .Where(mg => mg.MovieId == _movie.Id)
                 .Select(mg => mg.Genres.Name)
                 .ToList();

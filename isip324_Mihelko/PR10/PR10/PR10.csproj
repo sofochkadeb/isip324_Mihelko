@@ -83,6 +83,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="MovieGenres.cs" />
     <Compile Include="Movies.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
