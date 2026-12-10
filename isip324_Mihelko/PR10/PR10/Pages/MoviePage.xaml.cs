@@ -25,11 +25,9 @@ namespace PR10.Pages
             TxtAge.Text = _movie.AgeRating + "+";
             TxtDescription.Text = _movie.Description ?? "Описание отсутствует";
 
-            // Жанры
-            var genres = Core.Context.MovieGenres
-                .Where(mg => mg.MovieId == _movie.Id)
-                .Select(mg => mg.Genres.Name)
-                .ToList();
+            // Жанры (через навигационное свойство — EF сам сделает JOIN)
+            var genres = _movie.Genres.Select(g => g.Name).ToList();
+            TxtGenres.Text = string.Join(", ", genres);
             TxtGenres.Text = string.Join(", ", genres);
 
             // Постер

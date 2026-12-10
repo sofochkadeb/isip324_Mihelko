@@ -11,7 +11,7 @@ namespace PR10.Pages
 {
     public partial class MainPage : Page
     {
-        private List<Movies> _allMovies;
+        private List<Movies> _allMovies = new List<Movies>();
         private List<Movies> _filteredMovies;
 
         public MainPage()
@@ -28,6 +28,8 @@ namespace PR10.Pages
 
         private void ApplyFilters()
         {
+            if (_allMovies == null) return;
+
             var query = _allMovies.AsEnumerable();
 
             // Поиск по названию
