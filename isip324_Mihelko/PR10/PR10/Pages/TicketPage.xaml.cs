@@ -1,9 +1,8 @@
-﻿using PR10.Auth;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using PR10.Auth;
 
 namespace PR10.Pages
 {
@@ -11,10 +10,10 @@ namespace PR10.Pages
     {
         private Sessions _session;
         private Halls _hall;
-        private List<Button> _seats;
+        private List<SeatViewModel> _seats;
         private decimal _totalPrice;
 
-        public TicketPage(Sessions session, Halls hall, List<Button> seats)
+        public TicketPage(Sessions session, Halls hall, List<SeatViewModel> seats)
         {
             InitializeComponent();
             _session = session;
@@ -28,11 +27,7 @@ namespace PR10.Pages
             TxtHall.Text = $"Зал №{_hall.Number}";
             TxtDateTime.Text = $"{_session.SessionDate:dd.MM.yyyy HH:mm}";
 
-            var seatInfos = _seats.Select(b =>
-            {
-                dynamic tag = b.Tag;
-                return $"{tag.Row} ряд, {tag.Seat} место";
-            }).ToList();
+            var seatInfos = _seats.Select(s => $"{s.RowNumber} ряд, {s.SeatNumber} место").ToList();
             TxtSeats.Text = string.Join("\n", seatInfos);
 
             _totalPrice = _seats.Count * _session.Price;
@@ -43,16 +38,15 @@ namespace PR10.Pages
         {
             try
             {
-                foreach (var btn in _seats)
+                foreach (var seat in _seats)
                 {
-                    dynamic tag = btn.Tag;
                     var ticket = new Tickets
                     {
                         UserId = AuthManager.CurrentUser.Id,
                         SessionId = _session.Id,
-                        SeatRow = tag.Row,
-                        SeatNumber = tag.Seat,
-                        PurchaseDate = DateTime.Now
+                        SeatRow = seat.RowNumber,
+                        SeatNumber = seat.SeatNumber,
+                        PurchaseDate = System.DateTime.Now
                     };
                     Core.Context.Tickets.Add(ticket);
                 }
@@ -61,10 +55,9 @@ namespace PR10.Pages
                 MessageBox.Show($"Билеты успешно оформлены!\nСумма: {_totalPrice} ₽", "Успех",
                     MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // Возврат на главную
                 NavigationService?.Navigate(new MainPage());
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
                 MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
                     MessageBoxButton.OK, MessageBoxImage.Error);

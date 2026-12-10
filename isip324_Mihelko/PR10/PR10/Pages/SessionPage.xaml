@@ -25,18 +25,66 @@
             <StackPanel HorizontalAlignment="Center">
                 <TextBlock Text="ЭКРАН" FontSize="16" FontWeight="Bold" 
                            HorizontalAlignment="Center" Margin="0,0,0,20" Foreground="Gray"/>
-                <ItemsControl x:Name="SeatsGrid"/>
+
+                <ItemsControl x:Name="RowsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,3">
+                                <TextBlock Text="{Binding RowNumber, StringFormat={}{0} ряд: }" 
+                                           Width="60" VerticalAlignment="Center" FontSize="12"/>
+
+                                <ItemsControl ItemsSource="{Binding Seats}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Content="{Binding SeatNumber}" 
+                                                    Width="35" Height="30" Margin="2" FontSize="12"
+                                                    Click="Seat_Click"
+                                                    Tag="{Binding}">
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+                                                        <!-- Цвет по умолчанию — зелёный -->
+                                                        <Setter Property="Background" Value="LightGreen"/>
+
+                                                        <Style.Triggers>
+                                                            <!-- Занятое место — КРАСНОЕ -->
+                                                            <DataTrigger Binding="{Binding IsBooked}" Value="True">
+                                                                <Setter Property="Background" Value="Red"/>
+                                                                <Setter Property="IsEnabled" Value="False"/>
+                                                                <Setter Property="Foreground" Value="White"/>
+                                                            </DataTrigger>
+
+                                                            <!-- Выбранное место — СИНЕЕ -->
+                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter Property="Background" Value="Blue"/>
+                                                                <Setter Property="Foreground" Value="White"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
         </ScrollViewer>
 
         <!-- Легенда и кнопка -->
         <StackPanel Grid.Row="2" Margin="0,20,0,0">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
-                <Border Width="20" Height="20" Background="#4CAF50" Margin="5"/>
+                <Border Width="20" Height="20" Background="LightGreen" Margin="5"/>
                 <TextBlock Text="Свободно" VerticalAlignment="Center" Margin="5"/>
-                <Border Width="20" Height="20" Background="#f44336" Margin="15,5,5,5"/>
+                <Border Width="20" Height="20" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="15,5,5,5"/>
                 <TextBlock Text="Занято" VerticalAlignment="Center" Margin="5"/>
-                <Border Width="20" Height="20" Background="#2196F3" Margin="15,5,5,5"/>
+                <Border Width="20" Height="20" Background="Blue" Margin="15,5,5,5"/>
                 <TextBlock Text="Выбрано" VerticalAlignment="Center" Margin="5"/>
             </StackPanel>
 

@@ -1,9 +1,10 @@
-﻿using PR10.Auth;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
+using PR10.Auth;
 
 namespace PR10.Pages
 {
@@ -11,7 +12,7 @@ namespace PR10.Pages
     {
         private Sessions _session;
         private Halls _hall;
-        private List<Button> _selectedSeats = new List<Button>();
+        private List<SeatViewModel> _allSeats = new List<SeatViewModel>();
 
         public SessionPage(Sessions session)
         {
@@ -21,7 +22,6 @@ namespace PR10.Pages
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            // Проверка авторизации
             if (!AuthManager.IsAuthorized)
             {
                 MessageBox.Show("Для выбора мест необходимо войти в аккаунт!", "Внимание",
@@ -41,100 +41,110 @@ namespace PR10.Pages
 
         private void BuildSeats()
         {
-            SeatsGrid.Items.Clear();
-            _selectedSeats.Clear();
+            _allSeats.Clear();
 
-            // Получаем уже занятые места
+            // Получаем занятые места из БД
             var bookedSeats = Core.Context.Tickets
                 .Where(t => t.SessionId == _session.Id)
                 .Select(t => new { t.SeatRow, t.SeatNumber })
                 .ToList();
 
+            var rows = new List<RowViewModel>();
             for (int row = 1; row <= _hall.RowsCount; row++)
             {
-                var rowPanel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 3, 0, 3) };
-
-                // Номер ряда
-                rowPanel.Children.Add(new TextBlock { Text = $"{row} ряд: ", Width = 60, VerticalAlignment = VerticalAlignment.Center, FontSize = 12 });
+                var rowVm = new RowViewModel { RowNumber = row };
 
                 for (int seat = 1; seat <= _hall.SeatsPerRow; seat++)
                 {
-                    var btn = new Button
-                    {
-                        Content = seat.ToString(),
-                        Width = 35,
-                        Height = 30,
-                        Margin = new Thickness(2),
-                        FontSize = 12,
-                        Tag = new { Row = row, Seat = seat }
-                    };
-
                     bool isBooked = bookedSeats.Any(s => s.SeatRow == row && s.SeatNumber == seat);
 
-                    if (isBooked)
+                    var seatVm = new SeatViewModel
                     {
-                        btn.Background = Brushes.Red;
-                        btn.IsEnabled = false;
-                    }
-                    else
-                    {
-                        btn.Background = Brushes.LightGreen;
-                        btn.Click += Seat_Click;
-                    }
+                        RowNumber = row,
+                        SeatNumber = seat,
+                        IsBooked = isBooked,
+                        IsSelected = false
+                    };
 
-                    rowPanel.Children.Add(btn);
+                    _allSeats.Add(seatVm);
+                    rowVm.Seats.Add(seatVm);
                 }
 
-                SeatsGrid.Items.Add(rowPanel);
+                rows.Add(rowVm);
             }
 
+            RowsList.ItemsSource = rows;
             UpdateSelectedText();
         }
 
         private void Seat_Click(object sender, RoutedEventArgs e)
         {
             var btn = sender as Button;
-            if (btn.Background == Brushes.LightGreen)
-            {
-                btn.Background = Brushes.Blue;
-                _selectedSeats.Add(btn);
-            }
-            else if (btn.Background == Brushes.Blue)
-            {
-                btn.Background = Brushes.LightGreen;
-                _selectedSeats.Remove(btn);
-            }
+            var seat = btn?.Tag as SeatViewModel;
+            if (seat == null || seat.IsBooked) return;
+
+            seat.IsSelected = !seat.IsSelected;
             UpdateSelectedText();
         }
 
         private void UpdateSelectedText()
         {
-            if (_selectedSeats.Count == 0)
+            var selected = _allSeats.Where(s => s.IsSelected).ToList();
+
+            if (selected.Count == 0)
             {
                 TxtSelected.Text = "Места не выбраны";
             }
             else
             {
-                var seats = _selectedSeats.Select(b =>
-                {
-                    dynamic tag = b.Tag;
-                    return $"{tag.Row} ряд, {tag.Seat} место";
-                });
-                decimal total = _selectedSeats.Count * _session.Price;
-                TxtSelected.Text = $"Выбрано: {_selectedSeats.Count} | {string.Join("; ", seats)} | Итого: {total} ₽";
+                var seats = selected.Select(s => $"{s.RowNumber} ряд, {s.SeatNumber} место");
+                decimal total = selected.Count * _session.Price;
+                TxtSelected.Text = $"Выбрано: {selected.Count} | {string.Join("; ", seats)} | Итого: {total} ₽";
             }
         }
 
         private void BtnBuy_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedSeats.Count == 0)
+            var selected = _allSeats.Where(s => s.IsSelected).ToList();
+
+            if (selected.Count == 0)
             {
                 MessageBox.Show("Выберите хотя бы одно место!", "Внимание",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            NavigationService?.Navigate(new TicketPage(_session, _hall, new List<Button>(_selectedSeats)));
+            NavigationService?.Navigate(new TicketPage(_session, _hall, selected));
         }
+    }
+
+    public class RowViewModel
+    {
+        public int RowNumber { get; set; }
+        public List<SeatViewModel> Seats { get; set; } = new List<SeatViewModel>();
+    }
+
+    public class SeatViewModel : INotifyPropertyChanged
+    {
+        public int RowNumber { get; set; }
+        public int SeatNumber { get; set; }
+
+        private bool _isBooked;
+        public bool IsBooked
+        {
+            get => _isBooked;
+            set { _isBooked = value; OnPropertyChanged(); }
+        }
+
+        private bool _isSelected;
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set { _isSelected = value; OnPropertyChanged(); }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }
