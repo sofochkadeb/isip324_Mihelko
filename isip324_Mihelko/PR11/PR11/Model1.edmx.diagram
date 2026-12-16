@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9c84d98425d642aca9e7b6cba792dc99" Name="Diagram1">
+        <EntityTypeShape EntityType="С11prmModel.assembly_" Width="1.5" PointX="6" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.basepart_" Width="1.5" PointX="3" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.boardformfactorcase_" Width="1.5" PointX="13.5" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.case_" Width="1.5" PointX="5.25" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.casesize_" Width="1.5" PointX="3" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.certificate_" Width="1.5" PointX="6" PointY="30.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.cpu_" Width="1.5" PointX="8.25" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.fandimension_" Width="1.5" PointX="9" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.formfactor_" Width="1.5" PointX="11.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.gpu_" Width="1.5" PointX="5.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.gpuinterface_" Width="1.5" PointX="3" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.hdd_" Width="1.5" PointX="13.5" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.igpu_" Width="1.5" PointX="6" PointY="24.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.manufacturer_" Width="1.5" PointX="0.75" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.memorytype_" Width="1.5" PointX="9" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.motherboard_" Width="1.5" PointX="5.25" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.partassembly_" Width="1.5" PointX="8.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.parttype_" Width="1.5" PointX="0.75" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.powersupply_" Width="1.5" PointX="8.25" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.processorcooler_" Width="1.5" PointX="11.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.ram_" Width="1.5" PointX="11.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.socket_" Width="1.5" PointX="6" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.socketprocessorcooler_" Width="1.5" PointX="13.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.ssd_" Width="1.5" PointX="13.5" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.storagedevice_" Width="1.5" PointX="11.25" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.storagedeviceinterface_" Width="1.5" PointX="9" PointY="27.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.storagedevicetype_" Width="1.5" PointX="9" PointY="29.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.videoconnector_" Width="1.5" PointX="5.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="С11prmModel.videoconnectorgpu_" Width="1.5" PointX="7.5" PointY="10.125" IsExpanded="true" />
+        <AssociationConnector Association="С11prmModel.FK_partassembly__assembly_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_basepart__manufacturer_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_basepart__parttype_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_case__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_cpu__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_gpu__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_motherboard__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_partassembly__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_powersupply__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_processorcooler__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_ram__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_storagedevice__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_boardformfactorcase__case_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_boardformfactorcase__formfactor_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_case__casesize_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_powersupply__certificate_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_cpu__igpu_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_cpu__socket_1" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_powersupply__fandimension_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_processorcooler__fandimension_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_motherboard__formfactor_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_gpu__gpuinterface_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_videoconnectorgpu__gpu_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_hdd__storagedevice_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_motherboard__memorytype_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_ram__memorytype_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_motherboard__socket_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_socketprocessorcooler__processorcooler_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_socketprocessorcooler__socket_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_ssd__storagedevice_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_storagedevice__storagedeviceinterface_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_storagedevice__storagedevicetype_" ManuallyRouted="false" />
+        <AssociationConnector Association="С11prmModel.FK_videoconnectorgpu__videoconnector_" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
