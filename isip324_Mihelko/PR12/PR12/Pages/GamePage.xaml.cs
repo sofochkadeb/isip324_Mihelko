@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using PR12.Game;
 using PR12.Models;
+using System.IO;
+using System.Windows.Media.Imaging;
 
 namespace PR12.Pages
 {
@@ -46,7 +48,10 @@ namespace PR12.Pages
             if (_engine.IsInBattle)
             {
                 Enemy enemy = _engine.CurrentEnemy;
-                TxtSceneEmoji.Text = (enemy is Boss) ? "👹" : GetEnemyEmoji(enemy.Name);
+                if (enemy is Boss)
+                    SetSceneImage("boss.png");
+                else
+                    SetSceneImage(GetEnemyImage(enemy.Name));
                 TxtSceneName.Text = enemy.Name + (enemy is Boss ? " (БОСС)" : "");
                 TxtSceneHp.Text = "HP: " + enemy.Hp + "/" + enemy.MaxHp;
                 TxtSceneHp.Visibility = Visibility.Visible;
@@ -57,7 +62,7 @@ namespace PR12.Pages
             }
             else if (_engine.PendingLoot != null)
             {
-                TxtSceneEmoji.Text = "🎁";
+                SetSceneImage("chest.png");
                 TxtSceneName.Text = "Сундук открыт!";
                 TxtSceneHp.Visibility = Visibility.Collapsed;
 
@@ -75,7 +80,7 @@ namespace PR12.Pages
             }
             else
             {
-                TxtSceneEmoji.Text = "🚪";
+                SetSceneImage("door.png");
                 TxtSceneName.Text = "Следующий этаж...";
                 TxtSceneHp.Visibility = Visibility.Collapsed;
                 BattleButtons.Visibility = Visibility.Collapsed;
@@ -89,17 +94,33 @@ namespace PR12.Pages
             }
         }
 
-        private string GetEnemyEmoji(string name)
+        private string GetEnemyImage(string name)
         {
-            if (name == "Гоблин") return "👺";
-            if (name == "Скелет") return "💀";
-            if (name == "Маг") return "🧙";
-            return "👾";
+            if (name == "Гоблин") return "goblin.png";
+            if (name == "Скелет") return "skeleton.png";
+            if (name == "Маг") return "mag.png";
+            return "goblin.png";
         }
 
         private void BtnAttack_Click(object sender, RoutedEventArgs e) { _engine.PlayerAttack(); }
         private void BtnDefend_Click(object sender, RoutedEventArgs e) { _engine.PlayerDefend(); }
         private void BtnTakeLoot_Click(object sender, RoutedEventArgs e) { _engine.TakeLoot(); }
         private void BtnDiscardLoot_Click(object sender, RoutedEventArgs e) { _engine.DiscardLoot(); }
+
+        private void SetSceneImage(string fileName)
+        {
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", fileName);
+            if (File.Exists(path))
+            {
+                ImgScene.Source = new BitmapImage(new Uri(path));
+                ImgScene.Visibility = Visibility.Visible;
+                TxtSceneEmoji.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                ImgScene.Visibility = Visibility.Collapsed;
+                TxtSceneEmoji.Visibility = Visibility.Visible;
+            }
+        }
     }
 }
